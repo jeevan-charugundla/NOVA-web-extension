@@ -1,107 +1,237 @@
+# ✦ NOVA — Your Workspace. Your Way.
+
 <p align="center">
-  <img src="assets/logo.png" alt="NOVA Logo" width="96" height="96" />
+  <img src="assets/logo.png" width="110" alt="NOVA Logo"/>
 </p>
 
-<h1 align="center">NOVA — Developer New Tab Extension</h1>
+<h3 align="center">One New Tab. Endless Possibilities.</h3>
 
 <p align="center">
-  A macOS-inspired, frosted-glass Chrome New Tab dashboard with real-time GitHub OAuth Device Flow, automatic Windows laptop activity tracking, localhost health monitoring, AI usage &amp; analytics integrations, and a 5-profile Widget Marketplace.
+  A customizable Chrome New Tab experience that transforms your browser into a beautiful, intelligent and personalized productivity workspace.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Chrome-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Manifest-V3-8B5CF6?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Status-Active-22C55E?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge"/>
 </p>
 
 ---
 
-## Preview
+## 🌌 What is NOVA?
 
-<p align="center">
-  <img src="assets/preview.jpg" alt="NOVA Dashboard Live Preview" width="880" />
-</p>
+NOVA reimagines the browser's New Tab page.
 
-## Key Features
+Instead of opening an empty page every time, NOVA gives you a personalized workspace filled with useful widgets, shortcuts, productivity tools and real-time information.
 
-- **Real-Time Clock, Date & Greeting:** Live 1-second clock with `AM/PM`, formatted date, time-of-day greeting, and customizable display name & tagline.
-- **Automatic Windows Activity Tracker (`C# / .NET 8`):**
-  - Lightweight background companion (`NovaActivityTracker`) with **no manual start/stop button**.
-  - Uses Win32 `GetLastInputInfo` (5-minute idle exclusion), `GetForegroundWindow`, `SystemEvents.SessionSwitch` (lock/unlock), `PowerModeChanged` (sleep/wake), and `SessionEnding` (shutdown/logoff).
-  - Tracks **Total Active**, **Coding** (VS Code, Visual Studio, IntelliJ, Android Studio, WebStorm, PyCharm, Windows Terminal, Cursor, etc.), and **Browser** (Chrome) durations locally in `%LOCALAPPDATA%\NovaActivityTracker\activity.json`.
-  - Exposes `http://127.0.0.1:47821/api/health` and `/api/activity` for live dashboard updates.
-- **GitHub OAuth Device Flow & Stats:**
-  - Secure client-side **OAuth Device Authorization Flow** (no Client Secret embedded) plus optional Personal Access Token (PAT) support.
-  - Displays profile details, repositories, preferred repo selection, commits in `7d`/`30d` period, open PRs, and open issues (excluding PRs).
-- **Localhost Endpoint Monitor:**
-  - Periodically probes configured local dev servers (`localhost:3000`, `localhost:5173`, `localhost:8000`, plus custom ports) and shows live green/red availability dots.
-- **AI Usage & Website Analytics:**
-  - Connects to official **Anthropic Admin API**, **OpenAI Admin API**, **Google Analytics 4 (GA4)**, and **Plausible Analytics** (never fabricates usage or visitor counts).
-- **5 Dashboard Presets & Searchable Widget Marketplace:**
-  - Built-in profiles for **Student**, **Developer**, **Business Owner**, **Freelancer**, and **Personal User**, each storing its own independent customized layout, order, and widget sizes (`1x1` / `2x1`).
-  - 22 modular widgets across 7 categories (`Personal`, `Productivity`, `Lifestyle`, `Business`, `Developer`, `AI & Automation`, `Finance`).
-- **Customizable Bookmarks, Dock & Wallpapers:**
-  - Recognizable brand SVG icons, add/edit/delete shortcuts, drag-and-drop `Arrange` mode, built-in themes, and custom wallpaper upload.
+Whether you're a student managing assignments, a developer tracking projects, a freelancer handling clients or someone who simply wants to stay organized — NOVA adapts to your workflow.
+
+**Your browser. Your dashboard. Your rules.**
 
 ---
 
-## Project Structure
+## ✨ Features
 
-```text
-nova-newtab-extension/
-├── manifest.json                  # Chrome Extension Manifest V3
-├── index.html                     # New Tab page & Widgets Hub markup
-├── styles.css                     # Frosted-glass UI, typography & responsive layout
-├── app.js                         # Core dashboard state, storage & integrations
-├── github-service.js              # GitHub OAuth Device Flow & REST API client
-├── widgets-registry.js            # 22-widget registry & 5 dashboard presets
-├── widgets-marketplace.js         # Marketplace UI & dynamic widget renderers
-├── assets/
-│   ├── logo.png                   # NOVA extension logo
-│   ├── icon.svg                   # Vector icon
-│   └── wallpaper-default.jpg      # Default dark cinematic wallpaper
-└── companion/
-    ├── install-startup.ps1        # Builds & registers Windows Scheduled Task
-    ├── uninstall-startup.ps1      # Stops & removes Windows startup entry
-    ├── NovaActivityTracker/       # C#/.NET 8 background activity tracker
-    └── NovaActivityTracker.Tests/ # xUnit scenario tests
+### 🎨 Personalized Dashboards
+
+Choose from five ready-made dashboard experiences:
+
+| Dashboard | Designed for |
+|---|---|
+| 🎓 Student | Notes, assignments, study schedules and focus |
+| 💻 Developer | GitHub, coding activity, localhost and AI tools |
+| 💼 Business Owner | Revenue, clients, projects and analytics |
+| 🖥️ Freelancer | Clients, invoices, deadlines and productivity |
+| 👤 Personal User | Habits, weather, notes and everyday organization |
+
+Every dashboard comes with carefully selected widgets and can be customized independently.
+
+### 🧩 Modular Widget Marketplace
+
+Build your own workspace with a growing collection of widgets.
+
+- Quick Notes
+- To-do Lists
+- Calendar & Events
+- Habit Tracker
+- Focus Timer
+- Countdown
+- Weather
+- GitHub Activity
+- Laptop Activity Tracker
+- Localhost Monitor
+- AI Usage Monitor
+- Website Analytics
+- Bookmarks
+- And many more.
+
+Add, remove, rearrange and customize widgets according to your needs.
+
+### ⚡ Developer Workspace
+
+A dedicated environment for developers.
+
+- GitHub account integration (OAuth Device Flow & PAT).
+- Repository activity.
+- Commit, PR and issue statistics.
+- Localhost server monitoring.
+- Laptop activity tracking through a Windows companion.
+- AI usage integrations where supported.
+- Quick access to development tools.
+
+### 📝 Productivity Tools
+
+Keep your daily workflow organized.
+
+- Capture quick notes.
+- Manage daily tasks.
+- Track habits.
+- Organize important links.
+- Use focus sessions.
+- Customize your workspace.
+
+### 🌙 Premium Visual Experience
+
+NOVA is designed to feel like a modern desktop environment.
+
+- Dark glassmorphism interface.
+- Frosted-glass widgets.
+- Cinematic customizable wallpapers.
+- Smooth animations and transitions.
+- Floating application dock.
+- Personalized themes.
+- Responsive layouts.
+
+---
+
+## 🖼️ Preview
+
+<p align="center">
+  <img src="assets/preview.jpg" width="100%" alt="NOVA Main Dashboard"/>
+  <br/>
+  <i>Your personalized NOVA dashboard</i>
+</p>
+
+---
+
+## 🛠️ Tech Stack
+
+NOVA is built using modern web technologies and Chrome Extension APIs.
+
+- **Frontend:** Vanilla JavaScript (ES6+), HTML5
+- **Styling:** CSS3 / modern frosted glassmorphism
+- **Extension:** Chrome Extensions Manifest V3
+- **Storage:** Chrome Storage API (`chrome.storage.local`)
+- **Integrations:** GitHub OAuth Device Flow & REST API, Open-Meteo, Anthropic & OpenAI Admin APIs, GA4 / Plausible
+- **Desktop Companion:** C# / .NET 8 (Windows activity tracking)
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Google Chrome or Chromium-based browser.
+- Git.
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) (optional, for the Windows `NovaActivityTracker` companion).
+
+### Installation
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/jeevan-charugundla/NOVA-web-extension.git
 ```
 
----
+**2. Navigate the project**
 
-## Installation
+```bash
+cd NOVA-web-extension
+```
 
-### 1. Load the Chrome Extension
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/jeevan-charugundla/NOVA-web-extension.git
-   ```
-2. Open Chrome and navigate to `chrome://extensions`.
-3. Enable **Developer mode** (top-right toggle).
-4. Click **Load unpacked** and select the `NOVA-web-extension` folder.
-5. Open a new tab to launch **NOVA**.
+**3. Load NOVA into Chrome**
 
-### 2. Install the Automatic Windows Activity Tracker (Optional, Recommended)
-Requires [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) on Windows:
+1. Open `chrome://extensions`.
+2. Enable **Developer mode**.
+3. Click **Load unpacked**.
+4. Select the `NOVA-web-extension` directory.
+5. Open a new tab and experience NOVA!
+
+**4. Install the Windows Activity Tracker (Optional)**
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File companion\install-startup.ps1
 ```
 
-This builds `NovaActivityTracker.exe`, registers a Windows Scheduled Task (`AtLogOn`) + `HKCU\...\Run` entry, and starts the background service immediately on `http://127.0.0.1:47821`.
+---
 
-To run the companion scenario tests:
-```powershell
-dotnet test companion\NovaActivityTracker.Tests\NovaActivityTracker.Tests.csproj
-```
+## 🗺️ Roadmap
 
-To stop and remove auto-startup:
-```powershell
-powershell -ExecutionPolicy Bypass -File companion\uninstall-startup.ps1
-```
+NOVA is an evolving project. Here's what's built and what's planned:
+
+- [x] Custom New Tab dashboard.
+- [x] Five dashboard presets.
+- [x] Widget marketplace foundation.
+- [x] Customizable dashboard layouts.
+- [x] Bookmarks and application dock.
+- [x] Complete GitHub OAuth integration.
+- [x] Quick Notes and task management.
+- [x] Automatic Windows laptop activity tracking.
+- [x] AI usage integrations.
+- [x] Calendar and weather integrations.
+- [x] Widget customization and resizing.
+- [x] Backup and export.
+- [ ] Custom widget ecosystem.
+- [ ] Community-contributed widgets.
 
 ---
 
-## Privacy & Security
-- **No keystroke logging, screenshots, or window titles** are ever collected by `NovaActivityTracker`—only foreground process names and active durations.
-- **All data stays local** in `chrome.storage.local` and `%LOCALAPPDATA%\NovaActivityTracker\activity.json`.
-- **No hardcoded secrets** or `chrome.storage.sync` token synchronization.
+## 🔐 Privacy First
+
+Your workspace should remain yours.
+
+NOVA follows a privacy-first approach:
+
+- Local-first storage for personal settings (`chrome.storage.local`).
+- No unnecessary collection of personal information.
+- Secure handling of integration credentials.
+- Transparent permission requirements.
+- No keystroke recording or screenshot capture in the laptop activity tracker.
 
 ---
 
-## License
-MIT
+## 🤝 Contributing
+
+NOVA is being built to become a flexible and extensible productivity platform.
+
+Contributions, suggestions, bug reports and feature requests are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Submit a pull request.
+
+Help us make the New Tab experience better for everyone.
+
+---
+
+## ⭐ Support NOVA
+
+If you like the idea behind NOVA:
+
+- Give the repository a ⭐ Star.
+- Share it with other developers and productivity enthusiasts.
+- Report bugs and suggest new widgets.
+- Contribute new features.
+
+Every contribution helps NOVA grow.
+
+---
+
+<p align="center">
+  <h2 align="center">✦ NOVA</h2>
+  <b>Your Workspace. Your Way.</b>
+  <br/>
+  <i>Make every new tab count.</i>
+</p>

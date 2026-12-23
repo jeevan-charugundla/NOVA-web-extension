@@ -1,0 +1,12 @@
+# .NET build artifacts
+companion/**/bin/
+companion/**/obj/
+.vs/
+*.user
+*.suo
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

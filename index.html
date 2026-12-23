@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090e">
+  <title>New Tab</title>
+  <link rel="icon" href="assets/icon-48.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wallpaper" id="wallpaper">
+    <div class="wallpaper-img" id="wallpaperImg"></div>
+    <div class="wallpaper-scrim"></div>
+  </div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="greeting">
+        <div class="clock-block">
+          <div id="clock" class="clock">00:00 <small>AM</small></div>
+          <div id="date" class="date"></div>
+        </div>
+        <div class="hello">
+          <h1 id="greeting">Good Evening, Jeevan 👋</h1>
+          <p id="tagline">Build · Ship · Repeat</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="glass-button" id="arrangeBtn" title="Arrange widgets">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Arrange</span>
+        </button>
+        <button class="glass-button" id="wallpaperBtn" title="Change wallpaper">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Wallpaper</span>
+        </button>
+        <button class="glass-button" id="widgetsBtn" title="Manage widgets">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>Widgets</span>
+        </button>
+        <button class="icon-button" id="settingsBtn" aria-label="Settings" title="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="dashboard" id="dashboard">
+      <!-- 1. Developer Stats -->
+      <article class="widget developer" data-widget="developer" draggable="false">
+        <div class="widget-head">
+          <span class="widget-icon purple">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </span>
+          <b>Developer Stats</b>
+          <div class="head-actions">
+            <span class="pill neutral" id="trackerStatusPill"><i class="pill-dot"></i><span id="trackerStatusText">Offline</span></span>
+          </div>
+        </div>
+        <div class="dev-main">
+          <div class="dev-time-col">
+            <div class="big-stat" id="codingTimeVal">0h 0m</div>
+            <div class="muted" id="codingTimeSub">Active 0h 0m · Browser 0h 0m</div>
+          </div>
+          <div class="mini-bars" id="devBars" title="Today's hourly activity">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div><b id="devCommits">—</b><small>Commits</small></div>
+          <div><b id="devPrs">—</b><small>PRs</small></div>
+          <div><b id="devIssues">—</b><small>Issues</small></div>
+        </div>
+      </article>
+
+      <!-- 2. AI Usage -->
+      <article class="widget ai" data-widget="ai" draggable="false">
+        <div class="widget-head">
+          <span class="widget-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+          </span>
+          <b>AI Usage</b>
+          <div class="head-actions">
+            <button class="head-select" id="aiPeriodBtn" title="Configure AI usage & period">
+              <span id="aiPeriodLabel">This Month</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="ai-list">
+          <div class="ai-item" id="claudeRow" title="Click to configure Anthropic Usage API">
+            <span class="service-logo claude">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+            </span>
+            <div class="ai-info">
+              <div class="ai-top">
+                <span class="service-name">Claude</span>
+                <span class="ai-tokens" id="claudeTokens">Not connected</span>
+                <span class="ai-pct" id="claudePct">—</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill claude-bar" id="claudeBar" style="width:0%"></div></div>
+            </div>
+          </div>
+          <div class="ai-item" id="chatgptRow" title="Click to configure OpenAI Usage API">
+            <span class="service-logo chatgpt">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4.5 4.5 0 0 0-3.89 2.25A4.5 4.5 0 0 0 4.5 11.5a4.5 4.5 0 0 0 1.61 6.14A4.5 4.5 0 0 0 12 22a4.5 4.5 0 0 0 3.89-2.25 4.5 4.5 0 0 0 3.61-7.25 4.5 4.5 0 0 0-1.61-6.14A4.5 4.5 0 0 0 12 2z"/><circle cx="12" cy="12" r="2.2"/></svg>
+            </span>
+            <div class="ai-info">
+              <div class="ai-top">
+                <span class="service-name">ChatGPT</span>
+                <span class="ai-tokens" id="chatgptTokens">Not connected</span>
+                <span class="ai-pct" id="chatgptPct">—</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill chatgpt-bar" id="chatgptBar" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Localhost -->
+      <article class="widget localhost" data-widget="localhost" draggable="false">
+        <div class="widget-head">
+          <span class="widget-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </span>
+          <b>Localhost</b>
+          <div class="head-actions">
+            <span class="pill status-pill" id="localStatusPill"><i class="pill-dot"></i><span id="localRunningCount">0 Running</span></span>
+            <button class="tiny-icon-btn" id="refreshLocalBtn" title="Refresh ports">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+            <button class="tiny-icon-btn" data-action="add-local" title="Manage ports">+</button>
+          </div>
+        </div>
+        <div id="localList" class="local-list"></div>
+      </article>
+
+      <!-- 4. GitHub -->
+      <article class="widget github" data-widget="github" draggable="false">
+        <div class="widget-head">
+          <span class="widget-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.27a11 11 0 00-3.48 21.46c.55.09.73-.24.73-.53v-1.85c-3.03.66-3.67-1.45-3.67-1.45-.5-1.29-1.21-1.63-1.21-1.63-.99-.68.08-.67.08-.67 1.09.08 1.67 1.12 1.67 1.12.97 1.66 2.54 1.18 3.16.9.1-.7.38-1.18.69-1.45-2.42-.27-4.96-1.21-4.96-5.4 0-1.19.42-2.17 1.12-2.93-.11-.28-.49-1.39.11-2.89 0 0 .92-.29 3 1.12a10.4 10.4 0 015.5 0c2.08-1.41 3-1.12 3-1.12.6 1.5.22 2.61.11 2.89.7.76 1.12 1.74 1.12 2.93 0 4.2-2.55 5.13-4.98 5.4.39.34.74 1.01.74 2.04v3.02c0 .29.19.63.74.53A11 11 0 0012 1.27z"/></svg>
+          </span>
+          <b>GitHub</b>
+          <div class="head-actions">
+            <button class="head-select" id="ghPeriodBtn" title="Toggle 7d / 30d period" hidden>
+              <span id="ghPeriodLabel">7d</span>
+            </button>
+            <button class="tiny-icon-btn" id="refreshGithubBtn" title="Sync GitHub" hidden>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+            <button class="pill neutral pill-btn" id="githubSyncPill">Not connected</button>
+          </div>
+        </div>
+        <div id="ghWidgetBody"></div>
+      </article>
+
+      <!-- 5. Website Analytics -->
+      <article class="widget analytics" data-widget="analytics" draggable="false">
+        <div class="widget-head">
+          <span class="widget-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>
+          </span>
+          <b>Website Analytics</b>
+          <div class="head-actions">
+            <button class="head-select" id="analyticsPeriodBtn" title="Configure Website Analytics">
+              <span id="analyticsPeriodLabel">Last 7 Days</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="analytics-stats">
+          <div>
+            <b id="anVisitors">—</b>
+            <small>Visitors</small>
+            <span class="delta neutral" id="anVisitorsDelta">Not connected</span>
+          </div>
+          <div>
+            <b id="anViews">—</b>
+            <small>Page Views</small>
+            <span class="delta neutral" id="anViewsDelta">Connect GA4</span>
+          </div>
+          <div>
+            <b id="anRevenue">—</b>
+            <small>Revenue</small>
+            <span class="delta neutral" id="anRevenueDelta">—</span>
+          </div>
+        </div>
+        <div class="chart" id="analyticsChartWrap">
+          <svg viewBox="0 0 420 62" preserveAspectRatio="none" id="analyticsSvg">
+            <defs>
+              <linearGradient id="anGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#9d5cff" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#9d5cff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path id="anAreaPath" d="M0 54 L420 54 L420 62 L0 62 Z" fill="url(#anGrad)" />
+            <path id="anLinePath" d="M0 54 L420 54" fill="none" stroke="#a66bff" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+      </article>
+
+      <!-- 6. Bookmarks -->
+      <article class="widget bookmarks" data-widget="bookmarks" draggable="false">
+        <div class="widget-head">
+          <span class="widget-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <b>Bookmarks</b>
+          <div class="head-actions">
+            <button class="tiny-add" id="addBookmark" title="Add or manage bookmarks">+</button>
+          </div>
+        </div>
+        <div id="bookmarkGrid" class="bookmark-grid"></div>
+      </article>
+    </section>
+
+    <nav class="dock glass-panel" id="dock" aria-label="Application dock"></nav>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <section class="modal glass-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">Settings</h2>
+        <button id="closeModal" class="close" aria-label="Close">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </section>
+  </div>
+
+  <!-- Widgets & Dashboards Marketplace Modal -->
+  <div class="modal-backdrop" id="widgetsHubBackdrop">
+    <section class="widgets-hub glass-panel" role="dialog" aria-modal="true" aria-label="Widgets and Dashboards">
+      <aside class="hub-sidebar">
+        <div class="hub-brand">
+          <div class="hub-brand-icon">
+            <img src="assets/icon-48.png" alt="NOVA" style="width:100%;height:100%;border-radius:10px;object-fit:cover">
+          </div>
+          <div>
+            <div class="hub-brand-title">NOVA</div>
+            <div class="hub-brand-sub">Widgets &amp; Dashboards</div>
+          </div>
+        </div>
+        <nav class="hub-nav" id="hubNav">
+          <button class="hub-nav-btn active" data-hub-tab="presets">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span>Dashboard Presets</span>
+          </button>
+          <button class="hub-nav-btn" data-hub-tab="all">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span>All Widgets</span>
+          </button>
+          <button class="hub-nav-btn" data-hub-tab="my">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span>My Widgets</span>
+          </button>
+          <button class="hub-nav-btn" data-hub-tab="layout">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            <span>Layout &amp; Arrange</span>
+          </button>
+          <button class="hub-nav-btn" data-hub-tab="backup">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+            <span>Backup &amp; Sync</span>
+          </button>
+        </nav>
+      </aside>
+
+      <div class="hub-main">
+        <div class="hub-topbar">
+          <div>
+            <h2 id="hubHeading">Choose Your Dashboard</h2>
+            <p id="hubSubheading">Pick a ready-made setup and get a pre-selected widget layout. You can customize it anytime.</p>
+          </div>
+          <div class="hub-topbar-right">
+            <span class="hub-active-pill" id="hubActiveProfilePill">Currently using: Developer</span>
+            <button class="close" id="closeWidgetsHub" aria-label="Close">×</button>
+          </div>
+        </div>
+        <div class="hub-content" id="hubContent"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="widgets-registry.js"></script>
+  <script src="widgets-marketplace.js"></script>
+  <script src="github-service.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

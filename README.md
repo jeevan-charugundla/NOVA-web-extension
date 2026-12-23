@@ -13,7 +13,7 @@
 ## Preview
 
 <p align="center">
-  <img src="assets/wallpaper-default.jpg" alt="NOVA Dark Cinematic Theme" width="820" />
+  <img src="assets/preview.jpg" alt="NOVA Dashboard Live Preview" width="880" />
 </p>
 
 ## Key Features
